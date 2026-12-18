@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangladesh Youth Sports Organisation | BYSO Italy</title>
+  <meta name="description" content="Bangladesh Youth Sports Organisation (BYSO Italy) in Bolzano, Italy. Building Champions. Uniting Youth across Bolzano, Trento, Vicenza, Verona, Merano, Bressanone, and Rovereto." />
+  <meta name="keywords" content="BYSO Italy, Bangladesh Youth Sports Organisation, Youth Sports Italy, Bolzano Sports, Bangladesh Community Sports Italy" />
+  <meta property="og:title" content="Bangladesh Youth Sports Organisation | BYSO Italy" />
+  <meta property="og:description" content="Building Champions. Uniting Youth. Official sports organisation platform for BYSO Italy." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: '#0A1628',
+            navyLight: '#132642',
+            gold: '#D4AF37',
+            goldHover: '#C29B24',
+            surface: '#F4F6F9',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .modal-backdrop { background: rgba(10, 22, 40, 0.72); backdrop-filter: blur(2px); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-surface text-navy font-sans antialiased">
+
+  <!-- Disconnected / Firebase Status Bar -->
+  <div id="status-bar" class="bg-[#060E1A] text-slate-200 text-xs px-4 py-2 border-b border-gold/30 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span id="status-dot" class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+      <span id="status-text">Disconnected Local Preview Mode — No Firebase project linked. Zero fake/seeded records.</span>
+    </div>
+    <button type="button" onclick="openAdminRulesTab()" class="text-gold font-semibold hover:underline">
+      Firebase Setup &amp; Rules
+    </button>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-xl shadow-2xl border text-sm font-medium bg-navy text-white border-gold"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-navy text-white border-b border-gold/30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <button type="button" onclick="navigate('home')" class="flex items-center gap-3 text-left shrink-0">
+        <!-- Gold Shield Emblem SVG -->
+        <svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-label="BYSO Gold Shield">
+          <path d="M32 4L54 13V31C54 45.2 44.6 56.5 32 60C19.4 56.5 10 45.2 10 31V13L32 4Z" fill="#0A1628" stroke="#D4AF37" stroke-width="3"/>
+          <path d="M32 10L48 17V30.5C48 41.4 40.9 50.2 32 53.2C23.1 50.2 16 41.4 16 30.5V17L32 10Z" stroke="#D4AF37" stroke-width="1.3" stroke-opacity="0.7"/>
+          <circle cx="32" cy="31" r="9" stroke="#D4AF37" stroke-width="2.2"/>
+          <path d="M32 22V40M23 31H41M25.6 24.6L38.4 37.4M38.4 24.6L25.6 37.4" stroke="#D4AF37" stroke-width="1.5"/>
+        </svg>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold tracking-wide text-lg">BYSO ITALY</span>
+            <span class="text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-gold/20 text-gold font-bold">Bolzano</span>
+          </div>
+          <p id="header-org-name" class="text-[11px] text-slate-300 hidden sm:block">Bangladesh Youth Sports Organisation</p>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden xl:flex items-center gap-1">
+        <button data-nav="home" onclick="navigate('home')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">Home</button>
+        <button data-nav="about" onclick="navigate('about')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">About BYSO</button>
+        <button data-nav="players" onclick="navigate('players')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">Players</button>
+        <button data-nav="teams" onclick="navigate('teams')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">Teams</button>
+        <button data-nav="matches" onclick="navigate('matches')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">Matches</button>
+        <button data-nav="registration" onclick="navigate('registration')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">Registration</button>
+        <button data-nav="contact" onclick="navigate('contact')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">Contact</button>
+        <button id="nav-admin-btn" data-nav="admin-login" onclick="openAdminNav()" class="ml-2 px-3.5 py-2 rounded-lg text-sm font-semibold border border-gold/60 text-gold hover:bg-gold hover:text-navy transition">
+          Admin Login
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button type="button" onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-lg hover:bg-white/10" aria-label="Toggle navigation">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#07101E] border-t border-white/10 px-4 py-3 space-y-1">
+      <button onclick="navigate('home');toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-white/10">Home</button>
+      <button onclick="navigate('about');toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-white/10">About BYSO</button>
+      <button onclick="navigate('players');toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-white/10">Players</button>
+      <button onclick="navigate('teams');toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-white/10">Teams</button>
+      <button onclick="navigate('matches');toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-white/10">Matches</button>
+      <button onclick="navigate('registration');toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-white/10">Registration</button>
+      <button onclick="navigate('contact');toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-white/10">Contact</button>
+      <button onclick="openAdminNav();toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-gold border border-gold/40 mt-2">Admin Login</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <!-- HOME -->
+    <section id="page-home" class="page-view">
+      <div class="bg-gradient-to-br from-navy via-navyLight to-[#060E1A] text-white py-16 sm:py-24 px-4 border-b-4 border-gold">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-semibold uppercase tracking-wider">
+              <span id="hero-location">Bolzano, Italy</span> • Bangladesh Youth Sports Organisation
+            </div>
+            <h1 id="hero-tagline" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+              Building Champions. Uniting Youth.
+            </h1>
+            <p id="hero-intro" class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+              Official youth sports federation connecting young athletes across Bolzano, Trento, Vicenza, Verona, Merano, Bressanone, Rovereto, and other Italian cities.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" onclick="navigate('registration')" class="px-6 py-3.5 rounded-xl bg-gold hover:bg-goldHover text-navy font-extrabold text-sm shadow-lg transition">
+                Player Registration
+              </button>
+              <button type="button" onclick="navigate('players')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/25 transition">
+                Player Directory
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-4 bg-white/5 border border-gold/30 rounded-2xl p-6 space-y-4">
+            <p class="text-xs uppercase tracking-wider text-gold font-bold">Published Federation Counts</p>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <div id="home-count-players" class="text-2xl font-extrabold text-gold">0</div>
+                <div class="text-xs text-slate-300">Approved Players</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <div id="home-count-teams" class="text-2xl font-extrabold text-gold">0</div>
+                <div class="text-xs text-slate-300">Approved Teams</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <div id="home-count-matches" class="text-2xl font-extrabold text-gold">0</div>
+                <div class="text-xs text-slate-300">Published Matches</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <div id="home-count-news" class="text-2xl font-extrabold text-gold">0</div>
+                <div class="text-xs text-slate-300">Announcements</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-2xl font-bold text-navy">Upcoming Matches</h2>
+            <button type="button" onclick="navigate('matches')" class="text-sm font-semibold text-navy hover:text-gold">View all</button>
+          </div>
+          <div id="home-matches-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-2xl font-bold text-navy">Teams</h2>
+              <button type="button" onclick="navigate('teams')" class="text-sm font-semibold text-navy hover:text-gold">Directory</button>
+            </div>
+            <div id="home-teams-container" class="grid sm:grid-cols-2 gap-4"></div>
+          </div>
+          <div class="lg:col-span-5">
+            <h2 class="text-2xl font-bold text-navy mb-4">Latest Announcements</h2>
+            <div id="home-news-container" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="page-about" class="page-view hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm space-y-4">
+        <h1 class="text-3xl font-extrabold text-navy">About Bangladesh Youth Sports Organisation</h1>
+        <p class="text-sm font-semibold text-gold">BYSO Italy • Main Location: Bolzano, Italy</p>
+        <p id="about-body" class="text-slate-700 leading-relaxed">
+          Bangladesh Youth Sports Organisation (BYSO Italy), based in Bolzano, Italy, unites youth through football, discipline, teamwork, community initiatives, and sporting events across Italy.
+        </p>
+      </div>
+      <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
+        <h2 class="text-xl font-bold text-navy mb-4">Cities Covered</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm font-semibold">
+          <div class="p-3 rounded-xl bg-surface border border-slate-200">Bolzano</div>
+          <div class="p-3 rounded-xl bg-surface border border-slate-200">Trento</div>
+          <div class="p-3 rounded-xl bg-surface border border-slate-200">Vicenza</div>
+          <div class="p-3 rounded-xl bg-surface border border-slate-200">Verona</div>
+          <div class="p-3 rounded-xl bg-surface border border-slate-200">Merano</div>
+          <div class="p-3 rounded-xl bg-surface border border-slate-200">Bressanone</div>
+          <div class="p-3 rounded-xl bg-surface border border-slate-200">Rovereto</div>
+          <div class="p-3 rounded-xl bg-surface border border-slate-200">Other Italian Cities</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYERS DIRECTORY -->
+    <section id="page-players" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-extrabold text-navy">Player Directory</h1>
+          <p class="text-sm text-slate-600">Approved profiles only. Phone numbers and dates of birth are private.</p>
+        </div>
+        <button type="button" onclick="navigate('registration')" class="px-4 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navyLight">
+          Register Player
+        </button>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 grid sm:grid-cols-3 gap-3">
+        <input id="player-search" oninput="renderPlayers()" placeholder="Search name or Player ID..." class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+        <select id="player-city-filter" onchange="renderPlayers()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+          <option value="ALL">All Cities</option>
+          <option>Bolzano</option><option>Trento</option><option>Vicenza</option><option>Verona</option>
+          <option>Merano</option><option>Bressanone</option><option>Rovereto</option>
+        </select>
+        <select id="player-team-filter" onchange="renderPlayers()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+          <option value="ALL">All Teams</option>
+        </select>
+      </div>
+      <div id="players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- TEAMS DIRECTORY & CREATION REQUEST -->
+    <section id="page-teams" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-extrabold text-navy">Team Directory</h1>
+          <p class="text-sm text-slate-600">Approved BYSO Italy teams and rosters.</p>
+        </div>
+        <button type="button" onclick="document.getElementById('team-request-form').scrollIntoView({behavior:'smooth'})" class="px-4 py-2.5 rounded-xl bg-gold text-navy text-sm font-bold hover:bg-goldHover">
+          Submit Team Application
+        </button>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 grid sm:grid-cols-2 gap-3">
+        <input id="team-search" oninput="renderTeams()" placeholder="Search team name..." class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+        <select id="team-city-filter" onchange="renderTeams()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+          <option value="ALL">All Cities</option>
+          <option>Bolzano</option><option>Trento</option><option>Vicenza</option><option>Verona</option>
+          <option>Merano</option><option>Bressanone</option><option>Rovereto</option>
+        </select>
+      </div>
+      <div id="teams-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <form id="team-request-form" onsubmit="submitTeamApplication(event)" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-4">
+        <h2 class="text-2xl font-bold text-navy">Request Team Creation (Pending Admin Approval)</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input id="team-name" required placeholder="Team Name *" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+          <select id="team-city" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+            <option>Bolzano</option><option>Trento</option><option>Vicenza</option><option>Verona</option>
+            <option>Merano</option><option>Bressanone</option><option>Rovereto</option>
+          </select>
+          <input id="team-owner" required placeholder="Team Owner Name *" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+          <input id="team-owner-email" type="email" required placeholder="Team Owner Email *" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <textarea id="team-desc" rows="3" placeholder="Team Description" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Team Logo (JPG, PNG, WebP, max 5MB)</label>
+            <input id="team-logo-file" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewFile(this,'team-logo-preview')" class="text-xs" />
+            <img id="team-logo-preview" alt="Logo preview" class="hidden w-16 h-16 mt-2 object-contain rounded border" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Team Photo (Optional)</label>
+            <input id="team-photo-file" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewFile(this,'team-photo-preview')" class="text-xs" />
+            <img id="team-photo-preview" alt="Team preview" class="hidden w-24 h-16 mt-2 object-cover rounded border" />
+          </div>
+        </div>
+        <button type="submit" class="px-6 py-3 rounded-xl bg-navy text-white font-bold text-sm hover:bg-navyLight">
+          Submit Team for Approval
+        </button>
+      </form>
+    </section>
+
+    <!-- MATCHES -->
+    <section id="page-matches" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-extrabold text-navy">Matches &amp; Fixtures</h1>
+          <p class="text-sm text-slate-600">Only published matches appear publicly.</p>
+        </div>
+        <select id="match-status-filter" onchange="renderMatches()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+          <option value="ALL">All Statuses</option>
+          <option value="Upcoming">Upcoming</option>
+          <option value="Live">Live</option>
+          <option value="Completed">Completed</option>
+          <option value="Postponed">Postponed</option>
+        </select>
+      </div>
+      <div id="matches-grid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- REGISTRATION -->
+    <section id="page-registration" class="page-view hidden max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div>
+          <h1 class="text-3xl font-extrabold text-navy">Player Registration</h1>
+          <p class="text-sm text-slate-600 mt-1">Applications start as <strong>Pending</strong> and require Admin approval before public display.</p>
+        </div>
+        <div id="reg-success-box" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-sm font-medium"></div>
+        <div id="reg-error-box" class="hidden p-4 rounded-xl bg-red-50 border border-red-300 text-red-900 text-sm font-medium"></div>
+
+        <form onsubmit="submitRegistration(event)" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold mb-1">Full Name *</label>
+            <input id="reg-name" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="Enter full name" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Contact Number *</label>
+              <input id="reg-phone" type="tel" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="+39 ..." />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Date of Birth *</label>
+              <input id="reg-dob" type="date" required onchange="checkUnder18()" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">City *</label>
+              <select id="reg-city" onchange="toggleOtherCity()" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <option>Bolzano</option><option>Trento</option><option>Vicenza</option><option>Verona</option>
+                <option>Merano</option><option>Bressanone</option><option>Rovereto</option><option value="Other">Other</option>
+              </select>
+            </div>
+            <div id="reg-other-city-wrap" class="hidden">
+              <label class="block text-sm font-semibold mb-1">Enter City *</label>
+              <input id="reg-other-city" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="City in Italy" />
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-surface border border-dashed border-slate-300 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <img id="reg-photo-preview" alt="Profile preview" class="hidden w-24 h-24 rounded-xl object-cover border" />
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold">Profile Photo (JPG, JPEG, PNG, WebP — max 5MB)</label>
+              <input id="reg-photo" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleRegPhoto(this)" class="text-xs" />
+            </div>
+          </div>
+
+          <div id="guardian-consent-wrap" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-300 text-sm text-amber-950">
+            <label class="flex items-start gap-2.5">
+              <input id="reg-guardian" type="checkbox" class="mt-1" />
+              <span><strong>Under-18 Guardian Consent:</strong> Parent or legal guardian consent is required for players under 18.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gold hover:bg-goldHover text-navy font-extrabold tracking-wide text-sm transition">
+            SUBMIT REGISTRATION
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="page-contact" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm space-y-5">
+        <h1 class="text-3xl font-extrabold text-navy">Contact BYSO Italy</h1>
+        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-surface border border-slate-200">
+            <p class="text-xs font-bold uppercase text-gold">Organisation</p>
+            <p class="font-bold text-navy mt-1">Bangladesh Youth Sports Organisation (BYSO Italy)</p>
+            <p class="text-slate-600">Main Location: Bolzano, Italy</p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface border border-slate-200 space-y-1">
+            <p class="text-xs font-bold uppercase text-gold">Configured Channels</p>
+            <p id="contact-email">Email: Not configured yet</p>
+            <p id="contact-instagram">Instagram: Not configured yet</p>
+            <p id="contact-facebook">Facebook: Not configured yet</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN LOGIN -->
+    <section id="page-admin-login" class="page-view hidden max-w-md mx-auto px-4 py-16">
+      <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-lg space-y-5">
+        <div class="text-center space-y-1">
+          <h1 class="text-2xl font-extrabold text-navy">Private Admin Login</h1>
+          <p class="text-xs text-slate-600">Firebase Authentication required. No hardcoded passwords.</p>
+        </div>
+        <div id="login-error" class="hidden p-3 rounded-lg bg-red-50 border border-red-300 text-xs text-red-900"></div>
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <input id="login-email" type="email" required placeholder="Admin Email" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+          <input id="login-password" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+          <button type="submit" class="w-full py-3 rounded-xl bg-navy text-gold font-bold text-sm hover:bg-navyLight">Sign In</button>
+        </form>
+        <div class="pt-4 border-t border-slate-200">
+          <button type="button" onclick="unlockSandboxAdmin()" class="w-full py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+            Open Disconnected Local Preview Admin
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="page-admin" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="bg-navy text-white p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-gold font-bold">Authorized Area</p>
+          <h1 class="text-2xl font-extrabold">BYSO Italy Admin Dashboard</h1>
+        </div>
+        <button type="button" onclick="logoutAdmin()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-semibold">Sign Out</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchAdminTab('overview')" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold bg-gold text-navy">Overview</button>
+        <button onclick="switchAdminTab('players')" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border">Players &amp; Approvals</button>
+        <button onclick="switchAdminTab('teams')" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border">Teams</button>
+        <button onclick="switchAdminTab('matches')" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border">Matches</button>
+        <button onclick="switchAdminTab('content')" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border">Content &amp; Settings</button>
+        <button onclick="switchAdminTab('rules')" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border">Firebase Setup &amp; Rules</button>
+      </div>
+
+      <!-- Overview -->
+      <div id="admin-tab-overview" class="admin-panel grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white p-5 rounded-xl border"><div class="text-xs text-slate-500">Approved Players</div><div id="kpi-players" class="text-3xl font-extrabold text-navy mt-1">0</div></div>
+        <div class="bg-white p-5 rounded-xl border"><div class="text-xs text-slate-500">Pending Registrations</div><div id="kpi-pending-reg" class="text-3xl font-extrabold text-navy mt-1">0</div></div>
+        <div class="bg-white p-5 rounded-xl border"><div class="text-xs text-slate-500">Approved Teams</div><div id="kpi-teams" class="text-3xl font-extrabold text-navy mt-1">0</div></div>
+        <div class="bg-white p-5 rounded-xl border"><div class="text-xs text-slate-500">Pending Teams</div><div id="kpi-pending-teams" class="text-3xl font-extrabold text-navy mt-1">0</div></div>
+        <div class="bg-white p-5 rounded-xl border"><div class="text-xs text-slate-500">Published Matches</div><div id="kpi-matches" class="text-3xl font-extrabold text-navy mt-1">0</div></div>
+      </div>
+
+      <!-- Players -->
+      <div id="admin-tab-players" class="admin-panel hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border space-y-3">
+          <h2 class="text-lg font-bold text-navy">Pending Registrations</h2>
+          <div id="admin-pending-regs" class="space-y-3"></div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border space-y-3">
+          <h2 class="text-lg font-bold text-navy">Approved Players</h2>
+          <div id="admin-approved-players" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Teams -->
+      <div id="admin-tab-teams" class="admin-panel hidden bg-white p-6 rounded-2xl border space-y-3">
+        <h2 class="text-lg font-bold text-navy">Team Applications &amp; Approved Teams</h2>
+        <div id="admin-teams-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Matches -->
+      <div id="admin-tab-matches" class="admin-panel hidden grid lg:grid-cols-12 gap-6">
+        <form onsubmit="publishMatch(event)" class="lg:col-span-5 bg-white p-6 rounded-2xl border space-y-3">
+          <h2 class="text-lg font-bold text-navy">Publish Match</h2>
+          <select id="match-team-a" class="w-full px-3 py-2 rounded-lg border text-sm bg-white"></select>
+          <select id="match-team-b" class="w-full px-3 py-2 rounded-lg border text-sm bg-white"></select>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="match-date" type="date" required class="px-3 py-2 rounded-lg border text-sm" />
+            <input id="match-time" type="time" required class="px-3 py-2 rounded-lg border text-sm" />
+          </div>
+          <input id="match-venue" required placeholder="Venue / Stadium" class="w-full px-3 py-2 rounded-lg border text-sm" />
+          <select id="match-city" class="w-full px-3 py-2 rounded-lg border text-sm bg-white">
+            <option>Bolzano</option><option>Trento</option><option>Vicenza</option><option>Verona</option>
+            <option>Merano</option><option>Bressanone</option><option>Rovereto</option>
+          </select>
+          <select id="match-status" class="w-full px-3 py-2 rounded-lg border text-sm bg-white">
+            <option value="Upcoming">Upcoming</option><option value="Live">Live</option>
+            <option value="Completed">Completed</option><option value="Postponed">Postponed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <textarea id="match-desc" rows="2" placeholder="Match description" class="w-full px-3 py-2 rounded-lg border text-sm"></textarea>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gold text-navy font-extrabold text-sm">PUBLISH MATCH</button>
+        </form>
+        <div class="lg:col-span-7 bg-white p-6 rounded-2xl border space-y-3">
+          <h2 class="text-lg font-bold text-navy">Manage Matches</h2>
+          <div id="admin-matches-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Content & Settings -->
+      <div id="admin-tab-content" class="admin-panel hidden grid lg:grid-cols-2 gap-6">
+        <form onsubmit="saveSiteSettings(event)" class="bg-white p-6 rounded-2xl border space-y-3">
+          <h2 class="text-lg font-bold text-navy">Settings &amp; Contact</h2>
+          <input id="set-tagline" placeholder="Tagline" class="w-full px-3 py-2 rounded-lg border text-sm" />
+          <textarea id="set-about" rows="3" placeholder="About BYSO text" class="w-full px-3 py-2 rounded-lg border text-sm"></textarea>
+          <input id="set-email" placeholder="Public Contact Email" class="w-full px-3 py-2 rounded-lg border text-sm" />
+          <input id="set-ig" placeholder="Instagram URL" class="w-full px-3 py-2 rounded-lg border text-sm" />
+          <input id="set-fb" placeholder="Facebook URL" class="w-full px-3 py-2 rounded-lg border text-sm" />
+          <button type="submit" class="px-5 py-2.5 rounded-lg bg-navy text-gold font-bold text-sm">Save Settings</button>
+        </form>
+        <form onsubmit="addAnnouncement(event)" class="bg-white p-6 rounded-2xl border space-y-3">
+          <h2 class="text-lg font-bold text-navy">Publish Announcement</h2>
+          <input id="ann-title" required placeholder="Title" class="w-full px-3 py-2 rounded-lg border text-sm" />
+          <textarea id="ann-body" rows="4" required placeholder="Announcement text" class="w-full px-3 py-2 rounded-lg border text-sm"></textarea>
+          <button type="submit" class="px-5 py-2.5 rounded-lg bg-gold text-navy font-bold text-sm">Publish</button>
+        </form>
+      </div>
+
+      <!-- Firebase Setup & Rules -->
+      <div id="admin-tab-rules" class="admin-panel hidden space-y-5">
+        <form onsubmit="connectFirebaseConfig(event)" class="bg-white p-6 rounded-2xl border space-y-3">
+          <h2 class="text-lg font-bold text-navy">Connect Firebase Project</h2>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="fb-apiKey" placeholder="apiKey" class="px-3 py-2 rounded-lg border text-sm font-mono" />
+            <input id="fb-authDomain" placeholder="authDomain" class="px-3 py-2 rounded-lg border text-sm font-mono" />
+            <input id="fb-projectId" placeholder="projectId" class="px-3 py-2 rounded-lg border text-sm font-mono" />
+            <input id="fb-storageBucket" placeholder="storageBucket" class="px-3 py-2 rounded-lg border text-sm font-mono" />
+            <input id="fb-messagingSenderId" placeholder="messagingSenderId" class="px-3 py-2 rounded-lg border text-sm font-mono" />
+            <input id="fb-appId" placeholder="appId" class="px-3 py-2 rounded-lg border text-sm font-mono" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-lg bg-navy text-gold font-bold text-sm">Connect Firebase</button>
+        </form>
+
+        <div class="bg-white rounded-2xl border overflow-hidden">
+          <div class="bg-navy text-white px-4 py-2.5 flex justify-between items-center text-xs font-mono">
+            <span>firestore.rules</span>
+            <button type="button" onclick="copyRule('fs-rules')" class="text-gold hover:underline">Copy</button>
+          </div>
+          <pre id="fs-rules" class="p-4 text-xs bg-slate-950 text-slate-100 overflow-x-auto">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isAdmin() {
+      return isSignedIn() &amp;&amp; get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin','super_admin'];
+    }
+    match /users/{uid} { allow read: if isSignedIn() &amp;&amp; (request.auth.uid == uid || isAdmin()); allow write: if isAdmin(); }
+    match /settings/{docId} { allow read: if true; allow write: if isAdmin(); }
+    match /announcements/{docId} { allow read: if resource.data.published == true || isAdmin(); allow write: if isAdmin(); }
+    match /registrations/{docId} { allow create: if request.resource.data.status == 'pending'; allow read, update, delete: if isAdmin(); }
+    match /players/{docId} { allow read: if resource.data.approved == true || isAdmin(); allow write: if isAdmin(); }
+    match /teams/{docId} { allow read: if resource.data.status == 'approved' || isAdmin(); allow create: if request.resource.data.status == 'pending'; allow update, delete: if isAdmin(); }
+    match /matches/{docId} { allow read: if (resource.data.published == true &amp;&amp; resource.data.status != 'Cancelled') || isAdmin(); allow write: if isAdmin(); }
+  }
+}</pre>
+        </div>
+
+        <div class="bg-white rounded-2xl border overflow-hidden">
+          <div class="bg-navy text-white px-4 py-2.5 flex justify-between items-center text-xs font-mono">
+            <span>storage.rules</span>
+            <button type="button" onclick="copyRule('st-rules')" class="text-gold hover:underline">Copy</button>
+          </div>
+          <pre id="st-rules" class="p-4 text-xs bg-slate-950 text-slate-100 overflow-x-auto">rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isImage() { return request.resource.contentType.matches('image/(jpeg|png|webp)'); }
+    function under5MB() { return request.resource.size &lt; 5 * 1024 * 1024; }
+    match /registrations/{fileName} { allow write: if isImage() &amp;&amp; under5MB(); allow read: if request.auth != null; }
+    match /players/{fileName} { allow read: if true; allow write: if request.auth != null &amp;&amp; isImage() &amp;&amp; under5MB(); }
+    match /teams/{fileName} { allow read: if true; allow write: if request.auth != null &amp;&amp; isImage() &amp;&amp; under5MB(); }
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 id="modal-title" class="text-xl font-extrabold text-navy"></h3>
+        <button type="button" onclick="closeModal()" class="p-1 rounded hover:bg-slate-100 font-bold">✕</button>
+      </div>
+      <div id="modal-body" class="space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-navy text-slate-300 border-t-4 border-gold mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div><strong class="text-white">BYSO ITALY</strong> — Bangladesh Youth Sports Organisation • Bolzano, Italy</div>
+      <div>No fake or seeded records • Under-18 guardian consent enforced</div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+    import { getStorage, ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js';
+
+    // Empty-by-default state (NO FAKE DATA)
+    const state = {
+      adminUnlocked: false,
+      firebaseConnected: false,
+      fb: null,
+      settings: {
+        tagline: 'Building Champions. Uniting Youth.',
+        about: 'Bangladesh Youth Sports Organisation (BYSO Italy), based in Bolzano, Italy, unites youth through football, discipline, teamwork, community initiatives, and sporting events across Italy.',
+        contactEmail: '',
+        instagram: '',
+        facebook: '',
+      },
+      registrations: [],
+      players: [],
+      teams: [],
+      matches: [],
+      announcements: [],
+      pendingRegPhotoData: '',
+    };
+
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+    const MAX_BYTES = 5 * 1024 * 1024;
+
+    function sanitize(v) { return String(v || '').replace(/[<>]/g, '').trim(); }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 4000);
+    }
+
+    function emptyCard(msg) {
+      return `<div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+        <p class="font-semibold text-navy">${msg}</p>
+        <p class="text-xs text-slate-500 mt-1">Approved and published records appear here once submitted.</p>
+      </div>`;
+    }
+
+    function placeholderPhoto() {
+      return `<div class="w-full h-full bg-slate-200 text-slate-500 flex flex-col items-center justify-center text-xs font-medium">
+        <svg class="w-10 h-10 mb-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-5.33 0-8 2.67-8 6v1h16v-1c0-3.33-2.67-6-8-6Z"/></svg>
+        No Photo
+      </div>`;
+    }
+
+    window.navigate = function(page) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('page-' + page);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === page;
+        btn.classList.toggle('bg-gold', active);
+        btn.classList.toggle('text-navy', active);
+        btn.classList.toggle('font-bold', active);
+      });
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.toggleMobileMenu = () => document.getElementById('mobile-menu').classList.toggle('hidden');
+    window.openAdminNav = () => navigate(state.adminUnlocked ? 'admin' : 'admin-login');
+    window.openAdminRulesTab = () => {
+      if (!state.adminUnlocked) { navigate('admin-login'); showToast('Unlock or sign in to view Firebase setup.'); return; }
+      navigate('admin'); switchAdminTab('rules');
+    };
+    window.unlockSandboxAdmin = () => { state.adminUnlocked = true; navigate('admin'); showToast('Local preview Admin unlocked.'); };
+    window.logoutAdmin = async () => {
+      if (state.firebaseConnected && state.fb) await signOut(state.fb.auth);
+      state.adminUnlocked = false;
+      navigate('home');
+      showToast('Signed out.');
+    };
+
+    window.handleAdminLogin = async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('login-error');
+      errEl.classList.add('hidden');
+      if (!state.firebaseConnected || !state.fb) {
+        errEl.textContent = 'Firebase is not connected. Use Firebase Setup & Rules or Local Preview Admin.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(state.fb.auth, document.getElementById('login-email').value.trim(), document.getElementById('login-password').value);
+        state.adminUnlocked = true;
+        navigate('admin');
+        showToast('Signed in via Firebase Auth.');
+      } catch (err) {
+        errEl.textContent = err.message || 'Login failed.';
+        errEl.classList.remove('hidden');
+      }
+    };
+
+    window.connectFirebaseConfig = (e) => {
+      e.preventDefault();
+      const cfg = {
+        apiKey: document.getElementById('fb-apiKey').value.trim(),
+        authDomain: document.getElementById('fb-authDomain').value.trim(),
+        projectId: document.getElementById('fb-projectId').value.trim(),
+        storageBucket: document.getElementById('fb-storageBucket').value.trim(),
+        messagingSenderId: document.getElementById('fb-messagingSenderId').value.trim(),
+        appId: document.getElementById('fb-appId').value.trim(),
+      };
+      if (!cfg.apiKey || !cfg.projectId || !cfg.appId) { showToast('Enter required Firebase fields.'); return; }
+      const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const storage = getStorage(app);
+      state.fb = { app, auth, db, storage };
+      state.firebaseConnected = true;
+      document.getElementById('status-dot').className = 'inline-block w-2 h-2 rounded-full bg-emerald-400';
+      document.getElementById('status-text').textContent = `Firebase Connected (${cfg.projectId})`;
+      onAuthStateChanged(auth, (u) => { if (u) state.adminUnlocked = true; });
+      onSnapshot(collection(db, 'players'), (s) => { state.players = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); });
+      onSnapshot(collection(db, 'registrations'), (s) => { state.registrations = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); });
+      onSnapshot(collection(db, 'teams'), (s) => { state.teams = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); });
+      onSnapshot(collection(db, 'matches'), (s) => { state.matches = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); });
+      onSnapshot(collection(db, 'announcements'), (s) => { state.announcements = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); });
+      showToast('Connected to Firebase.');
+    };
+
+    window.toggleOtherCity = () => {
+      const isOther = document.getElementById('reg-city').value === 'Other';
+      document.getElementById('reg-other-city-wrap').classList.toggle('hidden', !isOther);
+      document.getElementById('reg-other-city').required = isOther;
+    };
+
+    window.checkUnder18 = () => {
+      const dob = document.getElementById('reg-dob').value;
+      if (!dob) return;
+      const age = Math.floor((Date.now() - new Date(dob).getTime()) / (365.25 * 24 * 3600 * 1000));
+      document.getElementById('guardian-consent-wrap').classList.toggle('hidden', age >= 18);
+    };
+
+    window.handleRegPhoto = (input) => {
+      const errBox = document.getElementById('reg-error-box');
+      errBox.classList.add('hidden');
+      const file = input.files?.[0];
+      if (!file) return;
+      if (!ALLOWED_TYPES.includes(file.type) || file.size > MAX_BYTES) {
+        errBox.textContent = 'Invalid image. Use JPG, JPEG, PNG, or WebP under 5MB.';
+        errBox.classList.remove('hidden');
+        input.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.pendingRegPhotoData = String(reader.result || '');
+        const img = document.getElementById('reg-photo-preview');
+        img.src = state.pendingRegPhotoData;
+        img.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.previewFile = (input, imgId) => {
+      const file = input.files?.[0];
+      if (!file || !ALLOWED_TYPES.includes(file.type) || file.size > MAX_BYTES) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = document.getElementById(imgId);
+        img.src = String(reader.result || '');
+        img.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.submitRegistration = async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('reg-error-box');
+      const okBox = document.getElementById('reg-success-box');
+      errBox.classList.add('hidden');
+      okBox.classList.add('hidden');
+
+      const dob = document.getElementById('reg-dob').value;
+      const age = Math.floor((Date.now() - new Date(dob).getTime()) / (365.25 * 24 * 3600 * 1000));
+      const guardian = document.getElementById('reg-guardian').checked;
+      if (age < 18 && !guardian) {
+        errBox.textContent = 'Parent/guardian consent is required for players under 18.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const citySel = document.getElementById('reg-city').value;
+      const city = citySel === 'Other' ? sanitize(document.getElementById('reg-other-city').value) : citySel;
+      const refCode = 'BYSO-REG-' + new Date().getFullYear() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+
+      const rec = {
+        id: 'reg-' + Date.now(),
+        referenceCode: refCode,
+        fullName: sanitize(document.getElementById('reg-name').value),
+        contactNumber: sanitize(document.getElementById('reg-phone').value),
+        dateOfBirth: dob,
+        city,
+        photoUrl: state.pendingRegPhotoData || '',
+        guardianConsent: age < 18 ? guardian : true,
+        status: 'pending',
+      };
+
+      if (state.firebaseConnected && state.fb) {
+        if (document.getElementById('reg-photo').files?.[0]) {
+          const f = document.getElementById('reg-photo').files[0];
+          const sRef = ref(state.fb.storage, `registrations/${Date.now()}-${f.name}`);
+          await uploadBytes(sRef, f);
+          rec.photoUrl = await getDownloadURL(sRef);
+        }
+        await setDoc(doc(state.fb.db, 'registrations', rec.id), rec);
+      } else {
+        state.registrations.unshift(rec);
+      }
+
+      state.pendingRegPhotoData = '';
+      e.target.reset();
+      document.getElementById('reg-photo-preview').classList.add('hidden');
+      okBox.innerHTML = `Registration submitted. Reference: <strong>${refCode}</strong> — Status: <strong>Pending</strong> (awaiting Admin approval).`;
+      okBox.classList.remove('hidden');
+      renderAll();
+    };
+
+    window.approveRegistration = async (id) => {
+      const reg = state.registrations.find(r => r.id === id);
+      if (!reg) return;
+      const year = new Date().getFullYear();
+      const seq = String(state.players.length + 1).padStart(4, '0');
+      const playerId = `BYSO-${year}-${seq}`;
+      const player = {
+        id: 'p-' + Date.now(),
+        playerId,
+        fullName: reg.fullName,
+        city: reg.city,
+        photoUrl: reg.photoUrl || '',
+        teamId: null,
+        teamName: null,
+        approved: true,
+      };
+      reg.status = 'approved';
+      if (state.firebaseConnected && state.fb) {
+        await updateDoc(doc(state.fb.db, 'registrations', reg.id), { status: 'approved' });
+        await setDoc(doc(state.fb.db, 'players', player.id), player);
+      } else {
+        state.players.unshift(player);
+      }
+      showToast(`Approved ${reg.fullName} (${playerId})`);
+      renderAll();
+    };
+
+    window.rejectRegistration = async (id) => {
+      const reg = state.registrations.find(r => r.id === id);
+      if (!reg) return;
+      reg.status = 'rejected';
+      if (state.firebaseConnected && state.fb) await updateDoc(doc(state.fb.db, 'registrations', id), { status: 'rejected' });
+      showToast('Registration rejected.');
+      renderAll();
+    };
+
+    window.submitTeamApplication = async (e) => {
+      e.preventDefault();
+      const logoImg = document.getElementById('team-logo-preview');
+      const photoImg = document.getElementById('team-photo-preview');
+      const team = {
+        id: 't-' + Date.now(),
+        name: sanitize(document.getElementById('team-name').value),
+        homeCity: document.getElementById('team-city').value,
+        ownerName: sanitize(document.getElementById('team-owner').value),
+        ownerEmail: sanitize(document.getElementById('team-owner-email').value),
+        description: sanitize(document.getElementById('team-desc').value),
+        logoUrl: logoImg.classList.contains('hidden') ? '' : logoImg.src,
+        photoUrl: photoImg.classList.contains('hidden') ? '' : photoImg.src,
+        status: 'pending',
+      };
+      if (state.firebaseConnected && state.fb) await setDoc(doc(state.fb.db, 'teams', team.id), team);
+      else state.teams.unshift(team);
+      e.target.reset();
+      logoImg.classList.add('hidden');
+      photoImg.classList.add('hidden');
+      showToast('Team submitted for Admin approval.');
+      renderAll();
+    };
+
+    window.setTeamStatus = async (id, status) => {
+      const t = state.teams.find(x => x.id === id);
+      if (!t) return;
+      t.status = status;
+      if (state.firebaseConnected && state.fb) await updateDoc(doc(state.fb.db, 'teams', id), { status });
+      showToast(`Team ${status}.`);
+      renderAll();
+    };
+
+    window.assignPlayerTeam = async (playerId, teamId) => {
+      const p = state.players.find(x => x.id === playerId);
+      const t = state.teams.find(x => x.id === teamId);
+      if (!p) return;
+      p.teamId = t ? t.id : null;
+      p.teamName = t ? t.name : null;
+      if (state.firebaseConnected && state.fb) await updateDoc(doc(state.fb.db, 'players', playerId), { teamId: p.teamId, teamName: p.teamName });
+      showToast('Team assignment updated.');
+      renderAll();
+    };
+
+    window.publishMatch = async (e) => {
+      e.preventDefault();
+      const aId = document.getElementById('match-team-a').value;
+      const bId = document.getElementById('match-team-b').value;
+      if (!aId || !bId) { showToast('Select two approved teams.'); return; }
+      if (aId === bId) { showToast('Cannot select the same team as both opponents.'); return; }
+      const teamA = state.teams.find(t => t.id === aId);
+      const teamB = state.teams.find(t => t.id === bId);
+      const status = document.getElementById('match-status').value;
+      const match = {
+        id: 'm-' + Date.now(),
+        teamAId: teamA.id, teamAName: teamA.name, teamALogo: teamA.logoUrl || '',
+        teamBId: teamB.id, teamBName: teamB.name, teamBLogo: teamB.logoUrl || '',
+        date: document.getElementById('match-date').value,
+        time: document.getElementById('match-time').value,
+        venue: sanitize(document.getElementById('match-venue').value),
+        city: document.getElementById('match-city').value,
+        description: sanitize(document.getElementById('match-desc').value),
+        status,
+        published: status !== 'Cancelled',
+        scoreA: null, scoreB: null,
+      };
+      if (state.firebaseConnected && state.fb) await setDoc(doc(state.fb.db, 'matches', match.id), match);
+      else state.matches.unshift(match);
+      e.target.reset();
+      showToast('Match published.');
+      renderAll();
+    };
+
+    window.cancelMatch = async (id) => {
+      const m = state.matches.find(x => x.id === id);
+      if (!m) return;
+      m.status = 'Cancelled'; m.published = false;
+      if (state.firebaseConnected && state.fb) await updateDoc(doc(state.fb.db, 'matches', id), { status: 'Cancelled', published: false });
+      showToast('Match cancelled.');
+      renderAll();
+    };
+
+    window.deleteMatch = async (id) => {
+      state.matches = state.matches.filter(x => x.id !== id);
+      if (state.firebaseConnected && state.fb) await deleteDoc(doc(state.fb.db, 'matches', id));
+      showToast('Match deleted.');
+      renderAll();
+    };
+
+    window.saveSiteSettings = async (e) => {
+      e.preventDefault();
+      state.settings.tagline = sanitize(document.getElementById('set-tagline').value) || state.settings.tagline;
+      state.settings.about = sanitize(document.getElementById('set-about').value) || state.settings.about;
+      state.settings.contactEmail = sanitize(document.getElementById('set-email').value);
+      state.settings.instagram = sanitize(document.getElementById('set-ig').value);
+      state.settings.facebook = sanitize(document.getElementById('set-fb').value);
+      if (state.firebaseConnected && state.fb) await setDoc(doc(state.fb.db, 'settings', 'main'), state.settings, { merge: true });
+      showToast('Settings saved.');
+      renderAll();
+    };
+
+    window.addAnnouncement = async (e) => {
+      e.preventDefault();
+      const ann = {
+        id: 'a-' + Date.now(),
+        title: sanitize(document.getElementById('ann-title').value),
+        body: sanitize(document.getElementById('ann-body').value),
+        published: true,
+      };
+      if (state.firebaseConnected && state.fb) await setDoc(doc(state.fb.db, 'announcements', ann.id), ann);
+      else state.announcements.unshift(ann);
+      e.target.reset();
+      showToast('Announcement published.');
+      renderAll();
+    };
+
+    window.switchAdminTab = (tab) => {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('admin-tab-' + tab).classList.remove('hidden');
+      renderAdmin();
+    };
+
+    window.copyRule = (id) => {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard?.writeText(txt);
+      showToast('Copied to clipboard.');
+    };
+
+    window.openPlayerModal = (id) => {
+      const p = state.players.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modal-title').textContent = p.fullName;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="h-60 rounded-xl overflow-hidden bg-slate-100">${p.photoUrl ? `<img src="${p.photoUrl}" class="w-full h-full object-cover" />` : placeholderPhoto()}</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded bg-navy text-gold font-mono font-bold text-xs">${p.playerId}</span>
+          <span class="px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold">${p.city}</span>
+          <span class="px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold">Team: ${p.teamName || 'Unassigned'}</span>
+        </div>`;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    };
+
+    window.openMatchModal = (id) => {
+      const m = state.matches.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('modal-title').textContent = `${m.teamAName} VS ${m.teamBName}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="p-4 rounded-xl bg-surface flex items-center justify-between font-bold">
+          <span>${m.teamAName}</span>
+          <span class="px-3 py-1 rounded bg-navy text-gold text-xs">VS</span>
+          <span>${m.teamBName}</span>
+        </div>
+        <p><strong>Date &amp; Time:</strong> ${m.date} ${m.time}</p>
+        <p><strong>Venue:</strong> ${m.venue} (${m.city})</p>
+        <p><strong>Status:</strong> ${m.status}</p>
+        ${m.description ? `<p class="text-slate-700">${m.description}</p>` : ''}`;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    };
+
+    window.closeModal = () => document.getElementById('detail-modal').classList.add('hidden');
+
+    function renderPlayers() {
+      const approved = state.players.filter(p => p.approved);
+      const q = (document.getElementById('player-search')?.value || '').toLowerCase();
+      const city = document.getElementById('player-city-filter')?.value || 'ALL';
+      const team = document.getElementById('player-team-filter')?.value || 'ALL';
+      const list = approved.filter(p =>
+        (!q || p.fullName.toLowerCase().includes(q) || p.playerId.toLowerCase().includes(q)) &&
+        (city === 'ALL' || p.city === city) &&
+        (team === 'ALL' || p.teamId === team)
+      );
+      const grid = document.getElementById('players-grid');
+      if (!grid) return;
+      grid.innerHTML = list.length ? list.map(p => `
+        <button type="button" onclick="openPlayerModal('${p.id}')" class="text-left bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-gold shadow-sm">
+          <div class="aspect-[4/3] bg-slate-100">${p.photoUrl ? `<img src="${p.photoUrl}" class="w-full h-full object-cover" />` : placeholderPhoto()}</div>
+          <div class="p-4 space-y-1">
+            <span class="inline-block text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-navy text-gold">${p.playerId}</span>
+            <div class="font-bold text-navy">${p.fullName}</div>
+            <div class="text-xs text-slate-600">${p.city} • ${p.teamName || 'Unassigned'}</div>
+          </div>
+        </button>`).join('') : emptyCard('No players registered yet.');
+    }
+
+    function renderTeams() {
+      const approved = state.teams.filter(t => t.status === 'approved');
+      const q = (document.getElementById('team-search')?.value || '').toLowerCase();
+      const city = document.getElementById('team-city-filter')?.value || 'ALL';
+      const list = approved.filter(t => (!q || t.name.toLowerCase().includes(q)) && (city === 'ALL' || t.homeCity === city));
+      const grid = document.getElementById('teams-grid');
+      if (grid) {
+        grid.innerHTML = list.length ? list.map(t => {
+          const count = state.players.filter(p => p.approved && p.teamId === t.id).length;
+          return `<div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl bg-surface border flex items-center justify-center overflow-hidden shrink-0">
+              ${t.logoUrl ? `<img src="${t.logoUrl}" class="w-full h-full object-contain p-1" />` : `<span class="font-extrabold text-navy text-xs">BYSO</span>`}
+            </div>
+            <div>
+              <div class="font-bold text-navy">${t.name}</div>
+              <div class="text-xs text-slate-600">${t.homeCity} • Owner: ${t.ownerName}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${count} approved players</div>
+            </div>
+          </div>`;
+        }).join('') : emptyCard('No teams available yet.');
+      }
+      const homeTeams = document.getElementById('home-teams-container');
+      if (homeTeams) {
+        homeTeams.innerHTML = approved.length ? approved.slice(0, 4).map(t => `<div class="bg-white rounded-xl border p-4"><div class="font-bold text-navy">${t.name}</div><div class="text-xs text-slate-600">${t.homeCity}</div></div>`).join('') : emptyCard('No teams available yet.');
+      }
+      const teamFilter = document.getElementById('player-team-filter');
+      if (teamFilter) {
+        teamFilter.innerHTML = `<option value="ALL">All Teams</option>` + approved.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+      }
+    }
+
+    function renderMatches() {
+      const pub = state.matches.filter(m => m.published && m.status !== 'Cancelled');
+      const filter = document.getElementById('match-status-filter')?.value || 'ALL';
+      const list = pub.filter(m => filter === 'ALL' || m.status === filter);
+      const grid = document.getElementById('matches-grid');
+      const cardHtml = (m) => `
+        <button type="button" onclick="openMatchModal('${m.id}')" class="text-left bg-white rounded-xl border border-slate-200 p-5 hover:border-gold space-y-3">
+          <div class="flex justify-between text-xs"><span class="px-2 py-0.5 rounded bg-navy text-gold font-bold">${m.status}</span><span class="text-slate-500">${m.date} ${m.time}</span></div>
+          <div class="flex items-center justify-between font-bold text-navy"><span>${m.teamAName}</span><span class="px-2.5 py-1 rounded bg-navy text-gold text-xs">VS</span><span>${m.teamBName}</span></div>
+          <div class="text-xs text-slate-600">${m.venue}, ${m.city}</div>
+        </button>`;
+      if (grid) grid.innerHTML = list.length ? list.map(cardHtml).join('') : emptyCard('No matches scheduled yet.');
+      const homeM = document.getElementById('home-matches-container');
+      if (homeM) homeM.innerHTML = pub.length ? pub.slice(0, 3).map(cardHtml).join('') : emptyCard('No matches scheduled yet.');
+    }
+
+    function renderNews() {
+      const pub = state.announcements.filter(a => a.published);
+      const homeN = document.getElementById('home-news-container');
+      if (homeN) homeN.innerHTML = pub.length ? pub.slice(0, 4).map(a => `<article class="p-4 rounded-xl bg-white border"><h3 class="font-bold text-navy">${a.title}</h3><p class="text-sm text-slate-700 mt-1">${a.body}</p></article>`).join('') : emptyCard('No announcements available.');
+    }
+
+    function renderAdmin() {
+      const approvedPlayers = state.players.filter(p => p.approved);
+      const pendingRegs = state.registrations.filter(r => r.status === 'pending');
+      const approvedTeams = state.teams.filter(t => t.status === 'approved');
+      const pendingTeams = state.teams.filter(t => t.status === 'pending');
+      const pubMatches = state.matches.filter(m => m.published && m.status !== 'Cancelled');
+
+      const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+      setText('kpi-players', approvedPlayers.length);
+      setText('kpi-pending-reg', pendingRegs.length);
+      setText('kpi-teams', approvedTeams.length);
+      setText('kpi-pending-teams', pendingTeams.length);
+      setText('kpi-matches', pubMatches.length);
+
+      const pRegs = document.getElementById('admin-pending-regs');
+      if (pRegs) {
+        pRegs.innerHTML = pendingRegs.length ? pendingRegs.map(r => `
+          <div class="p-4 rounded-xl bg-surface border flex flex-wrap items-center justify-between gap-3">
+            <div class="text-sm"><strong>${r.fullName}</strong> <span class="font-mono text-xs text-slate-500">(${r.referenceCode})</span><div class="text-xs text-slate-600">${r.city} • DOB: ${r.dateOfBirth} • Phone: ${r.contactNumber}</div></div>
+            <div class="flex gap-2">
+              <button onclick="approveRegistration('${r.id}')" class="px-3 py-1.5 rounded bg-emerald-700 text-white text-xs font-bold">Approve &amp; Assign ID</button>
+              <button onclick="rejectRegistration('${r.id}')" class="px-3 py-1.5 rounded bg-red-700 text-white text-xs font-bold">Reject</button>
+            </div>
+          </div>`).join('') : '<p class="text-sm text-slate-500">No pending registrations.</p>';
+      }
+
+      const aPlayers = document.getElementById('admin-approved-players');
+      if (aPlayers) {
+        aPlayers.innerHTML = approvedPlayers.length ? approvedPlayers.map(p => `
+          <div class="p-3 rounded-xl bg-surface border flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span><strong class="font-mono">${p.playerId}</strong> — ${p.fullName} (${p.city})</span>
+            <select onchange="assignPlayerTeam('${p.id}', this.value)" class="px-2 py-1 rounded border text-xs bg-white">
+              <option value="">Unassigned</option>
+              ${approvedTeams.map(t => `<option value="${t.id}" ${p.teamId === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}
+            </select>
+          </div>`).join('') : '<p class="text-sm text-slate-500">No approved players yet.</p>';
+      }
+
+      const tList = document.getElementById('admin-teams-list');
+      if (tList) {
+        tList.innerHTML = state.teams.length ? state.teams.map(t => `
+          <div class="p-4 rounded-xl bg-surface border flex flex-wrap items-center justify-between gap-3 text-sm">
+            <div><strong>${t.name}</strong> <span class="text-xs uppercase px-2 py-0.5 rounded bg-white border ml-2">${t.status}</span><div class="text-xs text-slate-600">${t.homeCity} • Owner: ${t.ownerName}</div></div>
+            <div class="flex gap-2">
+              <button onclick="setTeamStatus('${t.id}','approved')" class="px-3 py-1.5 rounded bg-emerald-700 text-white text-xs font-bold">Approve</button>
+              <button onclick="setTeamStatus('${t.id}','rejected')" class="px-3 py-1.5 rounded bg-red-700 text-white text-xs font-bold">Reject</button>
+            </div>
+          </div>`).join('') : '<p class="text-sm text-slate-500">No team applications yet.</p>';
+      }
+
+      const selA = document.getElementById('match-team-a');
+      const selB = document.getElementById('match-team-b');
+      if (selA && selB) {
+        const opts = `<option value="">Select approved team</option>` + approvedTeams.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+        selA.innerHTML = opts; selB.innerHTML = opts;
+      }
+
+      const mList = document.getElementById('admin-matches-list');
+      if (mList) {
+        mList.innerHTML = state.matches.length ? state.matches.map(m => `
+          <div class="p-4 rounded-xl bg-surface border flex flex-wrap items-center justify-between gap-3 text-sm">
+            <div><strong>${m.teamAName} VS ${m.teamBName}</strong> <span class="text-xs ml-2">(${m.status})</span><div class="text-xs text-slate-600">${m.date} ${m.time} • ${m.venue}</div></div>
+            <div class="flex gap-2">
+              <button onclick="cancelMatch('${m.id}')" class="px-2.5 py-1 rounded bg-amber-600 text-white text-xs font-bold">Cancel</button>
+              <button onclick="deleteMatch('${m.id}')" class="px-2.5 py-1 rounded bg-red-700 text-white text-xs font-bold">Delete</button>
+            </div>
+          </div>`).join('') : '<p class="text-sm text-slate-500">No matches created yet.</p>';
+      }
+    }
+
+    function renderAll() {
+      const approvedPlayers = state.players.filter(p => p.approved);
+      const approvedTeams = state.teams.filter(t => t.status === 'approved');
+      const pubMatches = state.matches.filter(m => m.published && m.status !== 'Cancelled');
+      const pubNews = state.announcements.filter(a => a.published);
+
+      document.getElementById('home-count-players').textContent = approvedPlayers.length;
+      document.getElementById('home-count-teams').textContent = approvedTeams.length;
+      document.getElementById('home-count-matches').textContent = pubMatches.length;
+      document.getElementById('home-count-news').textContent = pubNews.length;
+      document.getElementById('hero-tagline').textContent = state.settings.tagline;
+      document.getElementById('about-body').textContent = state.settings.about;
+      document.getElementById('contact-email').textContent = 'Email: ' + (state.settings.contactEmail || 'Not configured yet');
+      document.getElementById('contact-instagram').textContent = 'Instagram: ' + (state.settings.instagram || 'Not configured yet');
+      document.getElementById('contact-facebook').textContent = 'Facebook: ' + (state.settings.facebook || 'Not configured yet');
+
+      renderPlayers();
+      renderTeams();
+      renderMatches();
+      renderNews();
+      renderAdmin();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
